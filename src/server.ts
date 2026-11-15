@@ -26,6 +26,23 @@ server.get("/drivers", async(request, response) => {
     return [ drivers ]
 });
 
+interface DriverParams {
+    id: string;
+}
+
+server.get<{Params: DriverParams}>("/drivers/:id", async (request, response) => {
+    const id = parseInt(request.params.id);
+    const driver = drivers.find( d => d.id === id);
+
+    if(!driver) {
+        response.type("application/json").code(404);
+        return { message: "Driver not Found" };
+    } else {
+        response.type("application/json").code(200);
+        return { driver };
+    }
+})
+
 server.listen({ port: 3636 }, () => {
     console.log("Server init");
 })
